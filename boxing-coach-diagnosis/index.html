@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>あなたは自分の指導を言葉にできますか？｜ボクシング指導者セルフ診断</title>
+<style>
+  :root{
+    --red:#A4161A; --ink:#141414; --sub:#6B6B6B; --line:#E7E7E7; --wash:#FAF6F6;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; background:#fff; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:28rem; margin:0 auto; padding:0 24px 64px; }
+  .eyebrow{ font-size:12px; letter-spacing:.35em; color:var(--red); margin:0; }
+  h1{ font-size:28px; line-height:1.35; font-weight:700; margin:20px 0 0; }
+  .lead{ color:var(--sub); font-size:14px; margin:12px 0 0; }
+  .hr{ height:1px; background:var(--line); margin:40px 0 0; }
+  .body{ font-size:15px; line-height:1.9; }
+  .body p{ margin:20px 0 0; }
+  .ql{ border-left:2px solid var(--red); padding-left:16px; }
+  .ql p{ margin:2px 0; }
+  .meta{ color:var(--sub); font-size:12px; margin:32px 0 0; }
+  button{ font-family:inherit; cursor:pointer; border:none; }
+  .btn-primary{ width:100%; border-radius:999px; padding:16px; font-size:15px; font-weight:600;
+    color:#fff; background:var(--ink); margin-top:24px; transition:transform .1s; }
+  .btn-primary:active{ transform:scale(.99); }
+  .btn-primary:disabled{ opacity:.3; cursor:default; }
+  /* quiz */
+  .top{ padding-top:48px; }
+  .prog-row{ display:flex; justify-content:space-between; align-items:baseline; }
+  .prog-num{ font-size:14px; color:var(--sub); font-variant-numeric:tabular-nums; }
+  .prog-num b{ color:var(--ink); }
+  .prog-axis{ font-size:12px; letter-spacing:.2em; color:var(--red); }
+  .bar{ height:3px; width:100%; background:var(--line); border-radius:999px; margin-top:12px; }
+  .bar > div{ height:3px; background:var(--red); border-radius:999px; transition:width .3s; }
+  .qtext{ font-size:20px; line-height:1.7; font-weight:700; margin-top:48px; min-height:120px; }
+  .opt{ width:100%; border-radius:12px; padding:16px 20px; text-align:left; font-size:15px;
+    display:flex; align-items:center; gap:12px; background:#fff; color:var(--ink);
+    border:1px solid var(--line); margin-top:10px; transition:transform .1s; }
+  .opt:active{ transform:scale(.99); }
+  .opt.active{ background:var(--red); color:#fff; border-color:var(--red); }
+  .opt .n{ display:inline-flex; height:24px; width:24px; flex:0 0 auto; align-items:center;
+    justify-content:center; border-radius:999px; font-size:12px; font-weight:600;
+    background:#F4F4F4; color:var(--sub); }
+  .opt.active .n{ background:rgba(255,255,255,.18); color:#fff; }
+  .nav{ display:flex; gap:12px; margin-top:32px; }
+  .btn-ghost{ border-radius:999px; padding:14px 24px; font-size:14px; font-weight:500;
+    border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .btn-ghost:disabled{ opacity:.3; cursor:default; }
+  .btn-next{ flex:1; border-radius:999px; padding:14px; font-size:14px; font-weight:600;
+    color:#fff; background:var(--ink); transition:transform .1s; }
+  .btn-next:active{ transform:scale(.99); }
+  .btn-next:disabled{ opacity:.3; cursor:default; }
+  /* result */
+  .rtype{ font-size:30px; font-weight:700; line-height:1.1; margin:4px 0 0; }
+  .rtag{ font-size:14px; font-weight:500; color:var(--red); margin:4px 0 0; }
+  .score{ display:flex; align-items:flex-end; gap:8px; margin-top:24px; }
+  .score b{ font-size:44px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+  .score span{ font-size:14px; color:var(--sub); margin-bottom:4px; }
+  .rbody{ font-size:15px; line-height:1.9; margin-top:24px; }
+  .weak{ border-radius:16px; padding:20px; background:var(--wash); border:1px solid #F0E2E2; margin-top:24px; }
+  .weak .lbl{ font-size:12px; letter-spacing:.2em; color:var(--red); }
+  .weak p{ font-size:15px; line-height:1.8; margin:8px 0 0; }
+  .cta{ border-radius:16px; padding:24px; color:#fff; background:var(--ink); margin-top:32px; }
+  .cta .h{ font-size:17px; font-weight:700; line-height:1.6; margin:0; }
+  .cta .s{ font-size:13px; line-height:1.8; color:#C9C9C9; margin:8px 0 0; }
+  .cta a{ display:block; text-align:center; border-radius:999px; padding:14px; font-size:14px;
+    font-weight:600; color:#fff; background:var(--red); text-decoration:none; margin-top:16px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+  .btn-line{ border-radius:999px; padding:14px; font-size:14px; font-weight:500;
+    border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .btn-red{ border-radius:999px; padding:14px; font-size:14px; font-weight:600;
+    color:#fff; background:var(--red); }
+  .btn-restart{ width:100%; border-radius:999px; padding:14px; font-size:14px; font-weight:500;
+    color:var(--sub); background:#fff; margin-top:12px; }
+  .center{ display:flex; justify-content:center; margin-top:24px; }
+  .hidden{ display:none; }
+  svg text{ font-family:inherit; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<canvas id="card" width="1080" height="1350" class="hidden"></canvas>
+
+<script>
+/* ===== 設定（公開時にここを差し替え） ===== */
+var CTA_URL = "https://example.com/bpp";       // 無料相談 / LP
+var SHARE_URL = "https://example.com/shindan";  // 診断ページURL
+
+var RED="#A4161A", INK="#141414", SUB="#6B6B6B", LINE="#E7E7E7";
+
+var AXES = [
+  { key:"purpose",   label:"目的",     full:"なぜ教えるか" },
+  { key:"language",  label:"言語化",   full:"何を・どう伝えるか" },
+  { key:"criteria",  label:"判断軸",   full:"優先順位の基準" },
+  { key:"repro",     label:"再現性",   full:"設計として残せるか" },
+  { key:"principle", label:"原理原則", full:"本質から組み立てる" }
+];
+
+var QUESTIONS = [
+  { axis:"purpose",   text:"自分が「何のために指導しているのか」を、選手や保護者に自分の言葉で説明できる。" },
+  { axis:"purpose",   text:"指導で迷ったとき、立ち返る“目的”がはっきりしている。" },
+  { axis:"language",  text:"自分の指導内容を、感覚ではなく言葉で説明できる。" },
+  { axis:"language",  text:"同じ技術を、レベルや相手が違っても言葉を変えて伝えられる。" },
+  { axis:"criteria",  text:"複数の課題があるとき、どれを先に直すかの基準が自分の中にある。" },
+  { axis:"criteria",  text:"「今はこれを優先する」と、理由つきで選手に説明できる。" },
+  { axis:"repro",     text:"自分の指導は、別の選手にも同じ手順で成果を出せる形になっている。" },
+  { axis:"repro",     text:"自分がいなくても、他の指導者が同じ意図で教えられるよう整理されている。" },
+  { axis:"principle", text:"教えている技術の“なぜ効くのか”を、原理から説明できる。" },
+  { axis:"principle", text:"流行や我流ではなく、原理原則に基づいて指導を組み立てている。" }
+];
+
+var SCALE = [
+  { v:5, label:"強くそう思う" },
+  { v:4, label:"ややそう思う" },
+  { v:3, label:"どちらとも言えない" },
+  { v:2, label:"あまりそう思わない" },
+  { v:1, label:"そう思わない" }
+];
+
+var TYPES = {
+  A:{ name:"感覚先行型", tag:"経験は豊富。ただ、まだ言葉になっていない。",
+    body:"あなたは、経験と感覚で指導できるタイプです。ただ、その指導は“あなたの中”にあって、まだ言葉になっていません。選手に「なぜ？」と聞かれて、説明に詰まる場面はありませんか。感覚は強みですが、言語化されていない感覚は、再現も継承もできません。" },
+  B:{ name:"部分言語化型", tag:"点では言葉にできる。まだ線になっていない。",
+    body:"あなたは、指導の一部を言葉にできています。ただ、場面が変わると基準がぶれ、「どちらを優先すべきか」で迷うことがあるはずです。点としての言語化はできていても、一貫した判断軸として線にはなっていない段階です。" },
+  C:{ name:"設計志向型", tag:"設計はできている。伸びしろは解像度。",
+    body:"あなたは、指導を“設計”として捉えられているタイプです。ここで再現性と原理原則まで詰めきると、あなたの指導は「あなたにしかできない指導」から「仕組みとして残る指導」に変わります。伸びしろは、言語化の解像度です。" }
+};
+
+function classify(avg){ if(avg<2.6) return "A"; if(avg<3.6) return "B"; return "C"; }
+
+/* ===== 状態 ===== */
+var stage = "intro";   // intro | quiz | result
+var idx = 0;
+var answers = new Array(QUESTIONS.length).fill(0);
+
+var app = document.getElementById("app");
+
+function computeResult(){
+  var axisScore = {}; AXES.forEach(function(a){ axisScore[a.key]=0; });
+  QUESTIONS.forEach(function(q,i){ axisScore[q.axis]+=answers[i]; });
+  var total = answers.reduce(function(s,v){ return s+v; },0);
+  var avg = total/QUESTIONS.length;
+  var type = classify(avg);
+  var weak = AXES[0];
+  AXES.forEach(function(a){ if(axisScore[a.key]<axisScore[weak.key]) weak=a; });
+  return { axisScore:axisScore, total:total, avg:avg, type:type, weak:weak };
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+/* ===== 描画 ===== */
+function render(){
+  if(stage==="intro") renderIntro();
+  else if(stage==="quiz") renderQuiz();
+  else renderResult();
+  window.scrollTo(0,0);
+}
+
+function renderIntro(){
+  app.innerHTML =
+    '<div style="padding-top:64px">'+
+    '<p class="eyebrow">SELF DIAGNOSIS</p>'+
+    '<h1>あなたは自分の指導を<br>言葉にできますか？</h1>'+
+    '<p class="lead">ボクシング指導者セルフ診断</p>'+
+    '<div class="hr"></div>'+
+    '<div class="body">'+
+      '<p>指導者は、日々判断を迫られています。<br>何を伝えるか。なぜ伝えるか。どちらを優先するか。</p>'+
+      '<p>経験を積んでも、指導の軸が曖昧なままだと、迷いはなくなりません。</p>'+
+      '<div class="ql"><p>・何のために指導していますか？</p><p>・何を大切にしていますか？</p><p>・あなたの指導を一言で表せますか？</p></div>'+
+      '<p>まずは、今の自分の指導の現在地を確認してみてください。</p>'+
+    '</div>'+
+    '<p class="meta">所要時間：約3分 ／ 全10問</p>'+
+    '<button class="btn-primary" id="start">診断を始める</button>'+
+    '</div>';
+  document.getElementById("start").onclick = function(){ stage="quiz"; render(); };
+}
+
+function renderQuiz(){
+  var q = QUESTIONS[idx];
+  var axis = AXES.find(function(a){ return a.key===q.axis; });
+  var num = String(idx+1).padStart(2,"0");
+  var val = answers[idx];
+  var answered = val>0;
+  var progress = (answers.filter(function(a){ return a>0; }).length / QUESTIONS.length)*100;
+
+  var opts = SCALE.map(function(s){
+    var active = val===s.v ? " active" : "";
+    return '<button class="opt'+active+'" data-v="'+s.v+'"><span class="n">'+s.v+'</span>'+esc(s.label)+'</button>';
+  }).join("");
+
+  app.innerHTML =
+    '<div class="top">'+
+    '<div class="prog-row"><span class="prog-num"><b>'+num+'</b> / '+QUESTIONS.length+'</span>'+
+    '<span class="prog-axis">'+esc(axis.label)+'</span></div>'+
+    '<div class="bar"><div style="width:'+progress+'%"></div></div>'+
+    '<h2 class="qtext">'+esc(q.text)+'</h2>'+
+    '<div>'+opts+'</div>'+
+    '<div class="nav">'+
+      '<button class="btn-ghost" id="prev"'+(idx===0?" disabled":"")+'>前へ</button>'+
+      '<button class="btn-next" id="next"'+(answered?"":" disabled")+'>'+(idx===QUESTIONS.length-1?"結果を見る":"次へ")+'</button>'+
+    '</div>'+
+    '</div>';
+
+  Array.prototype.forEach.call(app.querySelectorAll(".opt"), function(b){
+    b.onclick = function(){ answers[idx] = parseInt(b.getAttribute("data-v"),10); render(); };
+  });
+  document.getElementById("prev").onclick = function(){ if(idx>0){ idx--; render(); } };
+  document.getElementById("next").onclick = function(){
+    if(answers[idx]<1) return;
+    if(idx<QUESTIONS.length-1){ idx++; render(); } else { stage="result"; render(); }
+  };
+}
+
+function renderResult(){
+  var r = computeResult();
+  var t = TYPES[r.type];
+
+  app.innerHTML =
+    '<div class="top">'+
+    '<p class="eyebrow">YOUR RESULT</p>'+
+    '<div style="margin-top:20px"><div class="lead" style="margin:0">あなたのタイプ</div>'+
+    '<h2 class="rtype">'+esc(t.name)+'</h2>'+
+    '<p class="rtag">'+esc(t.tag)+'</p></div>'+
+    '<div class="score"><b>'+r.total+'</b><span>/ 50 点</span></div>'+
+    '<div class="center" id="radar"></div>'+
+    '<p class="rbody">'+esc(t.body)+'</p>'+
+    '<div class="weak"><div class="lbl">今のあなたの伸びしろ</div>'+
+      '<p>特に <b>「'+esc(r.weak.label)+'（'+esc(r.weak.full)+'）」</b> が、いまのあなたが最も言葉にできていない領域です。ここが言語化できると、指導の迷いは大きく減ります。</p></div>'+
+    '<div class="cta"><p class="h">あなたの指導を、<br>もっと言葉にしませんか。</p>'+
+      '<p class="s">「何を・なぜ・どう伝えるか」を言語化し、迷わず指導できる判断軸をつくる。</p>'+
+      '<a href="'+CTA_URL+'" target="_blank" rel="noreferrer">詳しく見てみる</a></div>'+
+    '<div class="grid2"><button class="btn-line" id="save">結果を画像で保存</button>'+
+      '<button class="btn-red" id="share">Xでシェア</button></div>'+
+    '<button class="btn-restart" id="restart">もう一度診断する</button>'+
+    '</div>';
+
+  document.getElementById("radar").innerHTML = radarSVG(r.axisScore);
+  document.getElementById("save").onclick = function(){ saveCard(r); };
+  document.getElementById("share").onclick = function(){
+    var text = "ボクシング指導者セルフ診断、やってみた。結果は【"+t.name+"】。\nあなたは自分の指導を言葉にできますか？";
+    window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(SHARE_URL),"_blank");
+  };
+  document.getElementById("restart").onclick = function(){
+    answers = new Array(QUESTIONS.length).fill(0); idx=0; stage="intro"; render();
+  };
+}
+
+/* ===== レーダー(SVG) ===== */
+function radarSVG(axisScore){
+  var size=260, c=size/2, R=96, n=AXES.length;
+  function pt(i,r){ var ang=-Math.PI/2+(i*2*Math.PI)/n; return [c+r*Math.cos(ang), c+r*Math.sin(ang)]; }
+  var s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">';
+  [0.25,0.5,0.75,1].forEach(function(rr){
+    var p=AXES.map(function(_,j){ return pt(j,R*rr).join(","); }).join(" ");
+    s+='<polygon points="'+p+'" fill="none" stroke="'+LINE+'" stroke-width="1"/>';
+  });
+  AXES.forEach(function(_,i){ var e=pt(i,R); s+='<line x1="'+c+'" y1="'+c+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="'+LINE+'" stroke-width="1"/>'; });
+  var dp=AXES.map(function(a,i){ return pt(i,(axisScore[a.key]/10)*R).join(","); }).join(" ");
+  s+='<polygon points="'+dp+'" fill="'+RED+'" fill-opacity="0.16" stroke="'+RED+'" stroke-width="2"/>';
+  AXES.forEach(function(a,i){ var e=pt(i,R+22);
+    s+='<text x="'+e[0]+'" y="'+e[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="'+INK+'">'+a.label+'</text>'; });
+  s+='</svg>'; return s;
+}
+
+/* ===== 画像保存(Canvas) ===== */
+function saveCard(r){
+  var canvas=document.getElementById("card"), ctx=canvas.getContext("2d");
+  var W=canvas.width, H=canvas.height, t=TYPES[r.type];
+  ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=RED; ctx.fillRect(0,0,W,12);
+  ctx.textAlign="left";
+  ctx.fillStyle=RED; ctx.font="700 30px sans-serif"; ctx.fillText("S E L F   D I A G N O S I S",90,130);
+  ctx.fillStyle=INK; ctx.font="700 64px sans-serif"; ctx.fillText("あなたは自分の指導を",90,230); ctx.fillText("言葉にできますか？",90,310);
+  ctx.fillStyle=SUB; ctx.font="400 30px sans-serif"; ctx.fillText("ボクシング指導者セルフ診断",90,370);
+  ctx.fillStyle=SUB; ctx.font="400 28px sans-serif"; ctx.fillText("あなたのタイプ",90,470);
+  ctx.fillStyle=INK; ctx.font="700 72px sans-serif"; ctx.fillText(t.name,90,555);
+  ctx.fillStyle=RED; ctx.font="700 30px sans-serif"; ctx.fillText(t.tag,90,610);
+  var cx=W/2, cy=880, R=200, n=AXES.length;
+  function pt(i,rr){ var ang=-Math.PI/2+(i*2*Math.PI)/n; return [cx+rr*Math.cos(ang), cy+rr*Math.sin(ang)]; }
+  ctx.strokeStyle=LINE; ctx.lineWidth=2;
+  [0.25,0.5,0.75,1].forEach(function(f){ ctx.beginPath(); AXES.forEach(function(_,i){ var e=pt(i,R*f); i===0?ctx.moveTo(e[0],e[1]):ctx.lineTo(e[0],e[1]); }); ctx.closePath(); ctx.stroke(); });
+  AXES.forEach(function(_,i){ var e=pt(i,R); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke(); });
+  ctx.beginPath(); AXES.forEach(function(a,i){ var e=pt(i,(r.axisScore[a.key]/10)*R); i===0?ctx.moveTo(e[0],e[1]):ctx.lineTo(e[0],e[1]); }); ctx.closePath();
+  ctx.fillStyle="rgba(164,22,26,0.18)"; ctx.fill(); ctx.strokeStyle=RED; ctx.lineWidth=4; ctx.stroke();
+  ctx.fillStyle=INK; ctx.font="700 26px sans-serif"; ctx.textAlign="center";
+  AXES.forEach(function(a,i){ var e=pt(i,R+38); ctx.fillText(a.label,e[0],e[1]); });
+  ctx.textAlign="left";
+  ctx.fillStyle=INK; ctx.fillRect(0,H-110,W,110);
+  ctx.fillStyle="#fff"; ctx.font="700 34px sans-serif"; ctx.fillText("KN-LINK BOXING",90,H-45);
+  ctx.fillStyle=RED; ctx.font="700 30px sans-serif"; ctx.textAlign="right"; ctx.fillText("あなたの指導を、言葉にする。",W-90,H-45); ctx.textAlign="left";
+  var a=document.createElement("a"); a.href=canvas.toDataURL("image/png"); a.download="boxing-coach-diagnosis.png"; a.click();
+}
+
+render();
+</script>
+</body>
+</html>
